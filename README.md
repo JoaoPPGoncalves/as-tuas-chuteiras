@@ -53,6 +53,10 @@ git add -A && git commit -m "Atualizar catálogo" && git push
 
 Em 1–2 minutos o site fica atualizado.
 
+Os ficheiros CSS/JS no `index.html` têm `?v=…` no fim (ex.: `js/app.js?v=20261130b`).
+Quando mudares o código ou o catálogo, troca esse valor em todas as linhas para os browsers
+irem logo buscar a versão nova (senão podem usar a antiga até 10 minutos).
+
 ## Siglas de piso
 
 | Sigla | Piso |
