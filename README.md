@@ -12,6 +12,7 @@ por mensagem no Instagram [@as_tuas_chuteiras](https://www.instagram.com/as_tuas
 index.html            página única do site
 css/style.css         estilos
 js/app.js             filtros, cards, detalhe do produto, botão do Instagram
+js/brands.js          logótipos das marcas (canto superior direito das fotos)
 data/catalog.js       catálogo gerado (não editar à mão)
 assets/img/<ref>/     fotos de cada álbum (t.webp = miniatura, 0..4.webp = galeria)
 assets/logo.jpg       ← coloca aqui a foto de perfil do Instagram (quadrada)
