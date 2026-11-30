@@ -1004,6 +1004,17 @@
     update();
     scrollToResults();
   });
+  // customer feedback: only real messages from data/feedback.js (empty list → just the Instagram button)
+  const FEEDBACK = (window.FEEDBACK || []).filter((r) => r && r.nome && r.texto);
+  $("#reviews").innerHTML = FEEDBACK.map((r) => {
+    const stars = Math.max(0, Math.min(5, Math.round(+r.estrelas || 0)));
+    return `<figure class="review">
+      ${stars ? `<div class="review__stars" aria-label="${stars} de 5 estrelas">${"★".repeat(stars)}<span>${"★".repeat(5 - stars)}</span></div>` : ""}
+      <blockquote>“${esc(r.texto)}”</blockquote>
+      <figcaption><b>${esc(r.nome)}</b>${r.cidade ? ` · ${esc(r.cidade)}` : ""}${r.chuteira ? `<span>${esc(r.chuteira)}</span>` : ""}</figcaption>
+    </figure>`;
+  }).join("");
+  $("#reviews").hidden = !FEEDBACK.length;
   $("#year").textContent = new Date().getFullYear();
   if (C.updated) $("#updated").textContent = `Catálogo atualizado em ${C.updated.split(" ")[0].split("-").reverse().join("/")}`;
 

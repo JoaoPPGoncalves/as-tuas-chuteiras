@@ -382,11 +382,11 @@
     const t = f.t;
     const ig = `<a href="${IG_DM}" target="_blank" rel="noopener">Instagram</a>`;
     if (/envio|enviam|portes|entrega|receb|chega|prazo|demor|tempo de espera|quanto tempo|quando (e que )?(chega|recebo|vem)|\bdias\b|correio|morada|\bctt\b|transportadora/.test(t)) {
-      bot(`O tempo de espera depende do modelo e do stock de cada momento, por isso só em contacto connosco pela página do ${ig} te conseguimos dizer o prazo certo. Envia-nos mensagem com a chuteira e o número que queres e respondemos com a data.`);
+      bot(`Se a chuteira não estiver em stock no momento, demora cerca de <b>12 a 18 dias úteis</b> a chegar. Se estiver em stock, é mais rápido. Para saberes ao certo para o teu modelo e número, fala connosco no ${ig}.`);
       return true;
     }
     if (/preco|custa|quanto e\b|quanto fica|quanto sao|valor|barat|\bcaro|desconto|promoc|euros|€/.test(t)) {
-      bot(`Os preços e a disponibilidade são confirmados por mensagem no ${ig}. Abre a chuteira que gostares e carrega em “Pedir tamanho”: abre a conversa connosco, onde fazes o teu pedido.`);
+      bot(`Temos chuteiras <b>a partir de 20 €</b>. O preço de cada modelo é confirmado por mensagem no ${ig}: abre a chuteira que gostares e carrega em “Pedir tamanho” para falares connosco.`);
       return true;
     }
     if (/troca|devolu|nao serve|ficar pequen|ficar grand|ficou pequen|ficou grand/.test(t)) {
