@@ -69,9 +69,8 @@
   const norm = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const img = (i, n) => `assets/img/${i.id}/${n}.webp`;
   const sizeRange = (i) => !i.sizes.length ? "—" : i.limited ? i.sizes.join(", ") : `${i.sizes[0]}–${i.sizes[i.sizes.length - 1]}`;
-  // shown name is just the model (clean); the generation stays in the description and the order message
+  // shown name is just the model (clean, without the generation)
   const fullName = (i) => i.model;
-  const nameWithGen = (i) => i.model + (i.generation ? ` (${i.generation}.ª geração)` : "");
   // model without the brand in front ("New Balance Furon V8" → "Furon V8")
   const shortName = (i) => {
     const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -672,24 +671,6 @@
     $$("#mThumbs button").forEach((d, k) => d.classList.toggle("on", k === n));
   }, { passive: true });
 
-  // greeting by the customer's local time
-  function greeting(d = new Date()) {
-    const h = d.getHours();
-    return h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 20 ? "Boa tarde" : "Boa noite";
-  }
-  function orderMessage(i) {
-    const surf = i.surfaces.length ? `, piso ${i.surfaces.map((s) => `${s} (${surfLabel(s).toLowerCase()})`).join(" / ")}` : "";
-    const size = pickedSize ? `, no tamanho ${pickedSize}` : "";
-    const link = location.origin && location.origin !== "null" ? `${location.origin}${location.pathname}#/c/${i.id}` : "";
-    return [
-      `${greeting()}! Tem disponível a chuteira ${nameWithGen(i)}${surf}${size}?`,
-      "",
-      `Ref.: ${i.id}`,
-      link,
-      "",
-      "Obrigado!",
-    ].filter((l, k, a) => l !== "" || (a[k - 1] !== "" && k < a.length - 1)).join("\n").replace(/\n{3,}/g, "\n\n");
-  }
   async function copy(text) {
     try { await navigator.clipboard.writeText(text); return true; } catch (_) { /* fallback */ }
     const ta = document.createElement("textarea");
@@ -698,17 +679,24 @@
     let ok = false; try { ok = document.execCommand("copy"); } catch (_) { ok = false; }
     ta.remove(); return ok;
   }
+  // greeting by the customer's local time
+  function greeting(d = new Date()) {
+    const h = d.getHours();
+    return h >= 5 && h < 12 ? "Bom dia" : h >= 12 && h < 20 ? "Boa tarde" : "Boa noite";
+  }
+  // text of the request (copied silently, ready to paste in the Instagram chat)
+  function orderMessage(i) {
+    const gen = i.generation ? ` (${i.generation}.ª geração)` : "";
+    const surf = i.surfaces.length ? `, piso ${i.surfaces.map((s) => `${s} (${surfLabel(s).toLowerCase()})`).join(" / ")}` : "";
+    const size = pickedSize ? `, no tamanho ${pickedSize}` : "";
+    const link = /^https?:$/.test(location.protocol) ? `${location.origin}${location.pathname}#/c/${i.id}` : "";
+    return [`${greeting()}! Tem disponível a chuteira ${i.model}${gen}${surf}${size}?`, "", `Ref.: ${i.id}`, link, "", "Obrigado!"]
+      .filter((l, k, a) => l !== "" || (a[k - 1] !== "" && k < a.length - 1)).join("\n").replace(/\n{3,}/g, "\n\n");
+  }
+  // "Pedir": copy the request (no message on screen) and open the Instagram chat
   $("#mOrder").addEventListener("click", () => {
     if (!current) return;
-    if (current.sizes.length && !pickedSize) {
-      toast("Escolhe primeiro o teu tamanho 👟");
-      $("#mSizePick").scrollIntoView({ behavior: "smooth", block: "center", inline: "nearest" });
-      setSizeList(true);
-      $("#mSizeBtn").animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 300 });
-      return;
-    }
     copy(orderMessage(current));
-    toast("Mensagem pronta e copiada — é só colar e enviar ✅", 5000);
     window.open(IG_DM, "_blank", "noopener");
   });
   $("#mShare").addEventListener("click", async () => {
@@ -1004,7 +992,8 @@
   });
 
   $("#stats").innerHTML = `<b>${fmt(ITEMS.length)}</b> chuteiras · <b>${ALL_BRANDS.length}</b> marcas${NEW_N ? ` · <b>${NEW_N}</b> novidades` : ""}`;
-  $("#footBrands").innerHTML = ALL_BRANDS.filter((b) => b !== "Supreme x Nike").map((b) => `<li><button type="button" data-fbrand="${esc(b)}">${esc(b)}</button></li>`).join("");
+  $("#footBrands").innerHTML = ALL_BRANDS.filter((b) => b !== "Supreme x Nike").map((b) =>
+    `<li><button type="button" data-fbrand="${esc(b)}">${markOf(b) ? `<svg class="fmark" viewBox="0 0 24 24" aria-hidden="true"><path d="${markOf(b)}"/></svg>` : ""}<span>${esc(b)}</span></button></li>`).join("");
   $("#footSurfaces").innerHTML = SURF_ORDER.map((s) => `<li><button type="button" data-fsurface="${s}"><span class="scode" style="--c:var(--s-${s})">${s}</span>${esc(SURF_SHORT[s])}</button></li>`).join("");
   $(".footer").addEventListener("click", (e) => {
     const b = e.target.closest("[data-fbrand],[data-fsurface]"); if (!b) return;

@@ -386,7 +386,7 @@
       return true;
     }
     if (/preco|custa|quanto e\b|quanto fica|quanto sao|valor|barat|\bcaro|desconto|promoc|euros|€/.test(t)) {
-      bot(`Os preços e a disponibilidade são confirmados por mensagem no ${ig}. Abre a chuteira que gostares, escolhe o tamanho e carrega em “Pedir tamanho”: a mensagem fica pronta, é só enviar.`);
+      bot(`Os preços e a disponibilidade são confirmados por mensagem no ${ig}. Abre a chuteira que gostares e carrega em “Pedir tamanho”: abre a conversa connosco, onde fazes o teu pedido.`);
       return true;
     }
     if (/troca|devolu|nao serve|ficar pequen|ficar grand|ficou pequen|ficou grand/.test(t)) {
@@ -394,7 +394,7 @@
       return true;
     }
     if (/encomend|comprar|compro|como faco|como funciona|como peco|pagamento|pagar|mbway|multibanco/.test(t)) {
-      bot(`É simples: 1) escolhe a chuteira, 2) escolhe o tamanho, 3) carrega em “Pedir tamanho”. A mensagem fica copiada e abre o ${ig}, é só colar e enviar. Pagamento e envio são combinados por mensagem.`);
+      bot(`É simples: 1) escolhe a chuteira, 2) vê o teu tamanho, 3) carrega em “Pedir tamanho”: abre a conversa connosco no ${ig}, onde fazes o pedido. Pagamento e envio são combinados por mensagem.`);
       return true;
     }
     if (/originai|original|autentic|contrafe|replica/.test(t)) {

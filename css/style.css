@@ -707,3 +707,32 @@ svg { width: 1.15em; height: 1.15em; fill: currentColor; flex: none; }
 .msg__muted { color: var(--muted); font-size: 12.5px; }
 .ast-card__img { position: relative; }
 .ast-card__new { position: absolute; left: 6px; bottom: 6px; height: 18px; padding: 0 7px; border-radius: 999px; background: var(--new); color: #1b1000; font: 800 10px/18px var(--body); letter-spacing: .05em; text-transform: uppercase; }
+
+/* ------------------------------------------------ footer + "como encomendar" on phones: compact, chips instead of long lists */
+.footer .fmark { width: 22px; height: 22px; }
+@media (max-width: 899px) {
+  .howto { padding: 28px 0 30px; }
+  .howto__title { margin-bottom: 14px; font-size: 28px; }
+  .steps { gap: 8px; }
+  .steps li { gap: 12px; padding: 12px 14px; align-items: center; }
+  .steps__n { width: 30px; height: 30px; font-size: 17px; }
+  .steps b { font-size: 14.5px; margin: 0; }
+  .steps p { font-size: 13px; line-height: 1.4; }
+
+  .footer { padding-top: 28px; }
+  .footer__grid { grid-template-columns: 1fr; gap: 22px; }
+  .footer .brand__logo { width: 40px; height: 40px; }
+  .footer__brand p { margin: 10px 0 14px; font-size: 13px; line-height: 1.45; }
+  .footer .btn--igfull { width: 100%; min-height: 46px; }
+  .footer__col h3 { margin-bottom: 10px; font-size: 12px; }
+  .footer__col ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .footer__col a, .footer__col button {
+    min-height: 36px; padding: 0 12px; gap: 6px; border: 1px solid var(--f-line); border-radius: 999px;
+    background: #151817; font-size: 13px; opacity: 1;
+  }
+  .footer__col a:hover, .footer__col button:hover { transform: none; border-color: #3a3f3d; }
+  .footer__col .scode { height: 17px; font-size: 11px; }
+  .footer .fmark { width: 20px; height: 20px; }
+  .footer__bottom { margin-top: 26px; padding-top: 14px; gap: 4px 14px; font-size: 12px; padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .footer__social { width: 34px; height: 34px; }
+}
